@@ -22,3 +22,5 @@ uploaded_documents/
 # IDE
 .vscode/
 .idea/
+
+test_admin_only_rbac
