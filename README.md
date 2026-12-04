@@ -108,20 +108,59 @@ Uploaded documents are processed through parsing, chunking, embedding generation
 
 ## Evaluation and Testing
 
-The project includes tests covering:
+The project uses functional testing, manual security testing, and RAGAS-based evaluation to assess retrieval quality, answer quality, and access control.
 
-- Supported questions
-- Unsupported questions
+### Functional and Security Testing
+
+Tests cover:
+
+- Supported and unsupported questions
 - Abstention behavior
-- Prompt injection-related questions
-- Retrieval query rewriting and retries
+- Prompt injection resistance
+- Retrieval relevance and query rewriting
+- Query rewrite recovery
 - Role-based document retrieval
 - Unauthorized document access
-- Authentication
-- Input validation
-- Query rewrite recovery
+- JWT authentication and input validation
 
-Additional manual testing was performed for role-based document access and security scenarios.
+### RAGAS Evaluation
+
+RAGAS is used to evaluate the normal RAG workflow and authorized RBAC test cases.
+
+The following metrics are evaluated:
+
+| Metric | Purpose |
+|---|---|
+| Faithfulness | Measures whether generated answers are supported by retrieved context |
+| Answer Relevancy | Measures how relevant the answer is to the user's question |
+| Context Precision | Evaluates the relevance of retrieved context |
+| Context Recall | Evaluates whether relevant information is retrieved |
+| Answer Correctness | Measures agreement between the generated answer and reference answer |
+
+### Normal RAG Evaluation Results
+
+Results from the last five evaluated test cases:
+
+| Metric | Average Score |
+|---|---:|
+| Faithfulness | 0.8667 |
+| Answer Relevancy | 0.9711 |
+| Context Precision | 1.0000 |
+| Context Recall | 1.0000 |
+| Answer Correctness | 0.6113 |
+
+### RBAC Evaluation
+
+RBAC evaluation executes queries using users with different roles and checks whether authorized information is retrieved and unauthorized information is restricted.
+
+Tested scenarios include:
+
+- Admin access to authorized documents
+- Manager access to manager-authorized documents
+- Employee restrictions on manager-only documents
+- Unauthorized context and answer leakage checks
+
+The tested RBAC scenarios passed. RAGAS metrics were also collected for authorized test cases to assess answer quality.
 
 
 ## API Documentation

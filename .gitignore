@@ -13,8 +13,6 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Uploaded documents
-uploaded_documents/
 
 # Logs
 *.log

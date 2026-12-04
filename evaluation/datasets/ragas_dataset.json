@@ -1,0 +1,23 @@
+
+[
+  {
+    "question": "What is the monthly transport reimbursement limit?",
+    "reference": "Monthly transport reimbursement is capped at ₹2,000."
+  },
+  {
+    "question": "What is the annual wellness benefit?",
+    "reference": "Employees may claim ₹3,000 per year for eligible wellness activities."
+  },
+  {
+    "question": "When is the monthly team meeting held?",
+    "reference": "The monthly team meeting is held on the second Wednesday of every month at 10:30 AM."
+  },
+  {
+    "question": "What is the maximum team expense amount managers can approve per request?",
+    "reference": "Managers may approve team expenses up to ₹25,000 per request."
+  },
+  {
+    "question": "When must quarterly team reviews be completed?",
+    "reference": "Quarterly team reviews must be completed by the fifth working day of the following quarter."
+  }
+]

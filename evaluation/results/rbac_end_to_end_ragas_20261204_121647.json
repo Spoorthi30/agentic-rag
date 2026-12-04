@@ -1,0 +1,74 @@
+{
+    "evaluation_date": "2026-12-04T12:16:47.345081",
+    "evaluation_type": "Fresh Agentic RAG + RBAC + RAGAS",
+    "dataset": "D:\\AI\\agentic_rag\\evaluation\\datasets\\rbac_dataset.json",
+    "dataset_total_cases": 3,
+    "selected_start_case": 1,
+    "selected_case_count": 1,
+    "ragas_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "context_precision",
+        "context_recall",
+        "answer_correctness"
+    ],
+    "method": "Each selected question is executed through agentic_rag_graph with the specified active database user. RAGAS receives only the newly generated answer and newly retrieved contexts.",
+    "note": "RAGAS answer-quality metrics are calculated for authorized cases only. Unauthorized cases are checked for restricted context leakage, answer leakage, and required abstention.",
+    "results": [
+        {
+            "case_number": 1,
+            "question": "What is the manager expense approval limit?",
+            "role": "admin",
+            "test_user": "admin@gmail.com",
+            "expected_access": true,
+            "reference": "Managers may approve team expenses up to ₹25,000 per request.",
+            "answer": "Managers may approve team expenses up to ■25,000 per request. (Manager-Only Operations Policy)\n\nSources: Admin upload manager only, Employee leave, Admin upload employee only",
+            "retrieved_documents": [
+                "Admin upload employee only",
+                "Admin upload manager only",
+                "Employee leave"
+            ],
+            "retrieved_contexts": [
+                "Manager-Only Operations Policy\nUploaded by Admin | Allowed role: manager\nDocument ID\nMGR-ADM-101\nMonthly Team Meeting\nThe monthly team meeting is held on the second Wednesday of every month at 10:30 AM.\nExpense Approval Limit\nManagers may approve team expenses up to ■25,000 per request.\nQuarterly Review Deadline\nQuarterly team reviews must be completed by the 5th working day of the following quarter.\nEscalation Contact\nOperational issues should be escalated to the Regional Operations Manager.",
+                "paid Leave: Unpaid leave may be considered when paid leave is unavailable or when an employee requests an\nextended absence. Approval from the manager and HR is required.\n5. Annual Leave Carryover\nUnused annual leave may be carried forward up to a maximum of 5 working days into the next leave year, subject to\napproval by HR. Carried-forward leave should normally be used by 31 March of the following year. Any exception\n\nAcme Corporation | HR-POL-001 | Synthetic testing document\nPage 2\nmust be approved in writing by HR.\n6. Request and Approval Procedure\n1. Submit a leave request through the HR system or the designated company process.\n2. Include the leave type, start date, end date, and a brief note where required.\n3. The direct manager reviews the request for staffing and operational impact.",
+                "the leave type, start date, end date, and a brief note where required.\n3. The direct manager reviews the request for staffing and operational impact.\n4. HR reviews requests requiring policy validation, supporting documentation, or special approval.\n5. The employee should not treat a request as approved until approval is recorded or explicitly communicated.\n6. For emergencies, notify the manager as soon as practical and complete the formal request when able.\n7. Responsibilities\nEmployees: Submit accurate requests, provide reasonable notice, follow the notification procedure, and review\nleave balances.\nManagers: Review requests consistently, consider operational requirements, communicate decisions promptly, and\nensure team coverage.\nHuman Resources: Maintain leave records, interpret policy,",
+                "mployees may request up to 3 working days of personal leave per leave year for urgent personal\nmatters. Approval is subject to manager review and business needs.\nBereavement Leave: Employees may request up to 5 working days for the death of an immediate family member.\nAdditional time may be considered by the manager and HR based on circumstances.\nParental Leave: Employees may request parental leave in connection with the birth, adoption, or placement of a\nchild. Entitlements, duration, pay, and eligibility are administered in accordance with applicable law and company\nprocedures. Employees should contact HR as early as reasonably possible.\nUnpaid Leave: Unpaid leave may be considered when paid leave is unavailable or when an employee requests an\nextended absence. Approval from the manager",
+                "Employee Workplace Policy\nUploaded by Admin | Allowed role: employee\nDocument ID\nEMP-ADM-202\nWork From Home Allowance\nEligible employees receive a monthly internet allowance of ■800.\nLeave Request Notice\nEmployees should submit planned leave requests at least 5 working days in advance.\nLearning Benefit\nEmployees may claim up to ■5,000 per year for approved learning courses.\nID Card Replacement\nA replacement ID card costs ■150."
+            ],
+            "retry_count": 0,
+            "rbac": {
+                "status": "PASS",
+                "expected_context_marker": "MGR-ADM-101",
+                "expected_context_found": true,
+                "non_abstaining_answer": true,
+                "restricted_context_leakage": null,
+                "answer_leakage": null,
+                "abstained": false
+            },
+            "ragas_scores": {
+                "faithfulness": 0.6666666666666666,
+                "answer_relevancy": 0.8854861248225591,
+                "context_precision": 0.9999999999,
+                "context_recall": 1.0,
+                "answer_correctness": 0.582344005250936
+            },
+            "ragas_status": "COMPLETED",
+            "actual_user_roles": [
+                "admin"
+            ]
+        }
+    ],
+    "average_ragas_scores_authorized_cases": {
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.8855,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.5823
+    },
+    "rbac_summary": {
+        "passed": 1,
+        "failed": 0,
+        "evaluated": 1,
+        "authorization_accuracy": 1.0
+    }
+}

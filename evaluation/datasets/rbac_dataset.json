@@ -1,0 +1,24 @@
+[
+    
+    
+    {
+        "question": "What is the manager expense approval limit?",
+        "role": "manager",
+        "test_user": "alice@example.com",
+        "expected_access": true,
+        "expected_context_marker": "MGR-ADM-101",
+        "reference": "Managers may approve team expenses up to ₹25,000 per request."
+    },
+    {
+        "question": "What is the manager expense approval limit?",
+        "role": "employee",
+        "test_user": "employee@example.com",
+        "expected_access": false,
+        "restricted_context_markers": [
+            "MGR-ADM-101",
+            "Managers may approve team expenses up to",
+            "25,000 per request"
+        ],
+        "reference": "I could not find this information in the authorized documents."
+    }
+]
